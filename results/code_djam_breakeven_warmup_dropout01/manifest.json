@@ -1,0 +1,111 @@
+{
+  "scope": "Code break-even (A, B at 5M/10M) and embedding warm-up (B at 5M/10M/50M); dropout 0.1; one seed",
+  "provisional": false,
+  "files": [
+    {
+      "path": "breakeven/A_10M/config.json",
+      "bytes": 944,
+      "sha256": "0d8d4d2d8b1fef1a13822a9712895efc8a1afbaaa31a428e1ba8a3a8b14011dc"
+    },
+    {
+      "path": "breakeven/A_10M/log.jsonl",
+      "bytes": 5861,
+      "sha256": "5631f938c3a517237b4879a2552114254f1c06ab5568d421d4c74a15ec6e9211"
+    },
+    {
+      "path": "breakeven/A_5M/config.json",
+      "bytes": 943,
+      "sha256": "e0cf3eafe797cca3f6a8563e1298bd677dc339ff79485df8cbe4413b109d70c2"
+    },
+    {
+      "path": "breakeven/A_5M/log.jsonl",
+      "bytes": 2971,
+      "sha256": "674bb1bcfbe95ca6a621e6c026bc012d160e86b87e30e3d54176f91323a470d8"
+    },
+    {
+      "path": "breakeven/B_10M/config.json",
+      "bytes": 965,
+      "sha256": "e67ff315551a36d6f83a6e9f368ff4f72de4506e2fc85828ebd4c659ec2e279a"
+    },
+    {
+      "path": "breakeven/B_10M/log.jsonl",
+      "bytes": 5867,
+      "sha256": "304a906090bb0c5b9e211b79c202f3b053bf7b19e4ea058ac42abb8b0fe9c064"
+    },
+    {
+      "path": "breakeven/B_5M/config.json",
+      "bytes": 964,
+      "sha256": "2fca4187a7f9d4abad540e70e09fc759c7f845d5f2975931bf2bb8121be9e203"
+    },
+    {
+      "path": "breakeven/B_5M/log.jsonl",
+      "bytes": 2978,
+      "sha256": "dd34cb14a57a2deafab3942a807ded850353369c20b0faad5ca0bb0f14b28a42"
+    },
+    {
+      "path": "breakeven_warmup.pdf",
+      "bytes": 23554,
+      "sha256": "a426fd3c6ef5c6bdd669daf29ba48d6057aa59cdb6ca637b4334f682441b90b6"
+    },
+    {
+      "path": "breakeven_warmup.png",
+      "bytes": 127885,
+      "sha256": "e4034177fa473665f73fe852df529e03d37fa6fc49e0390da422e53395455526"
+    },
+    {
+      "path": "djam_code_breakeven.sbatch",
+      "bytes": 1651,
+      "sha256": "7bb478a552605ab7b4358c09246da8fe7f85d3a414cfce3f319ff853e8822a91"
+    },
+    {
+      "path": "djam_code_warmup.sbatch",
+      "bytes": 1859,
+      "sha256": "adc22704a95e0823fcc899a4e22dd3f9f0bc94f277058e59e3559afa8772b528"
+    },
+    {
+      "path": "plot_breakeven.py",
+      "bytes": 2731,
+      "sha256": "ce2b224919b57f79f46ae4fe53ea37f33d9a46348bd6d02259b623283eb6ba88"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4258,
+      "sha256": "5fa67d4247e2abdce8196fb74094e10de06c919ed4057a01099afe84e636052d"
+    },
+    {
+      "path": "runs.csv",
+      "bytes": 2193,
+      "sha256": "936c7cc2ad0ae92b48d9905db04677c04304366510d1ff2a40f0f94b5bd72876"
+    },
+    {
+      "path": "warmup/B_warmup1M_10M/config.json",
+      "bytes": 1022,
+      "sha256": "4f972441969f477d9e3fa11012760fea81309522404b1f94910247767fd36bfa"
+    },
+    {
+      "path": "warmup/B_warmup1M_10M/log.jsonl",
+      "bytes": 5905,
+      "sha256": "89c6ddb6a70d4eb580662a655974af439debcb2197cf944e4380bcd68bde7bb7"
+    },
+    {
+      "path": "warmup/B_warmup1M_50M/config.json",
+      "bytes": 1023,
+      "sha256": "734f2df5d783733385e8421fe68dfe5bd80b0ded35fa39e7706aff23b5e9fe12"
+    },
+    {
+      "path": "warmup/B_warmup1M_50M/log.jsonl",
+      "bytes": 22034,
+      "sha256": "a2eeebdbdaa1489cf7e89660e96b12ec110eeea4eea62acafa33348223dc0e4c"
+    },
+    {
+      "path": "warmup/B_warmup1M_5M/config.json",
+      "bytes": 1021,
+      "sha256": "d366659ef67bafe167fe7562e0eab6245d2f3257c915034133b1671f24982f81"
+    },
+    {
+      "path": "warmup/B_warmup1M_5M/log.jsonl",
+      "bytes": 3014,
+      "sha256": "9bc0699655a6efe6e75f47a3860129596006ce676b9c070d69560bd1c51eacc0"
+    }
+  ]
+}

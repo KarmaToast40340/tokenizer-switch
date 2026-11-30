@@ -21,6 +21,7 @@ from toksw.schedule import lr_at, p_new
 from toksw.tok import load_tokenizer
 from toksw.utils import JsonlLogger, load_config
 from toksw.vocab import prune_to_new
+from toksw.warmup import freeze_for_warmup, unfreeze
 
 
 def evaluate(setup, old_tok, new_tok, texts, cfg, device):
@@ -67,6 +68,15 @@ def main():
 
     tokens_per_step = cfg["block_size"] * cfg["micro_batch"] * cfg["grad_accum"]
     total_steps = cfg["token_budget"] // tokens_per_step
+    # Embedding warm-up: a fixed number of tokens, so its cost is the same at every budget.
+    embed_warm_steps = cfg.get("embed_warmup_tokens", 0) // tokens_per_step
+    if embed_warm_steps:
+        if cfg["condition"] == "keep":
+            raise ValueError("embed_warmup_tokens needs a new tokenizer (swap or progressive)")
+        if embed_warm_steps >= total_steps:
+            raise ValueError(f"embed warm-up ({embed_warm_steps} steps) must end before the run ({total_steps})")
+        frozen = freeze_for_warmup(model)
+        print(f"[embed warm-up] {embed_warm_steps} steps, {len(frozen)} parameter tensors frozen")
     rho = {"keep": None, "swap": 0.0, "progressive": cfg.get("rho", 0.5)}[cfg["condition"]]
     sched = (lambda s: 0.0) if rho is None else (lambda s: p_new(s, total_steps, rho))
     sampler = MixedBatchSampler(old_file, new_file, setup.old_map, setup.new_map, setup.token_bytes,
@@ -94,6 +104,9 @@ def main():
     for step in range(total_steps):
         # Check every training phase, including the first one after evaluation.
         require_mode(model, True, cfg.get("expected_dropout"))
+        if embed_warm_steps and step == embed_warm_steps:
+            unfreeze(model)
+            log.log(step=step, embed_warmup_done=True)
         lr = lr_at(step, total_steps, cfg["lr"], warmup, cfg["min_lr_ratio"])
         for g in opt.param_groups:
             g["lr"] = lr
