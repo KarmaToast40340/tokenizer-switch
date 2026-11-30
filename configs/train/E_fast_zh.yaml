@@ -1,0 +1,17 @@
+# E-fast: the verified Chinese E protocol with only rho changed to 0.1.
+base: E_progressive.yaml
+run_name: E_fast_zh_rho01_dropout01
+rho: 0.1
+domain: wiki_zh
+base_model: data/hf-cache/hub/models--gpt2/snapshots/607a30d783dfa663caf39e06633721c8d4cfcd7e
+old_tokenizer: artifacts/tokenizers/gpt2
+new_tokenizer: artifacts/tokenizers/wiki_zh70_gpt4_50k
+new_name: wiki_zh70_gpt4_50k
+out: runs/chinese_efast_rho01_v1
+# Match the baseline's nominal 50M label: 762 complete updates, 49,938,432 actual tokens.
+token_budget: 50_000_000
+micro_batch: 1
+grad_accum: 64
+expected_dropout: 0.1
+eval_split: validation
+eval_batch: 1

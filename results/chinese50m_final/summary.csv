@@ -1,0 +1,6 @@
+condition,final_test_bpb,actual_tokens,trainer_hours,exposure_tokens,bytes_seen_at_exposure_tokens,final_training_bytes,source_log
+A,1.956646544093831,49938432,9.217037331329452,49872896,71392837,,results/chinese766353_corrected_dropout01/A/log.jsonl
+B,1.6927550811912,49938432,8.233777603374588,49872896,220337004,,results/chinese766353_corrected_dropout01/B/log.jsonl
+E-linear,1.7634908576156905,49938432,11.083224243720373,49872896,182941686,,results/chinese766353_corrected_dropout01/E/log.jsonl
+E-fast,1.7054573602424334,49938432,11.073651513722208,49872896,212709568,,results/chinese_efast_rho01_v1/E-fast/log.jsonl
+E-adaptive,1.7951582401533395,49938432,11.030529265933566,49872896,168509110,,results/chinese_teacher_adaptive_50m/log.jsonl

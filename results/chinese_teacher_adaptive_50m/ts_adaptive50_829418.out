@@ -1,0 +1,6 @@
+NVIDIA GeForce GTX 1060 6GB, 570.86.10, 6144 MiB
+[union] 50257 old + 34460 new-only = 84717 rows
+[init:fvt] copied 50257 rows, initialized 34460 new rows
+[train] E_adaptive_zh_50M: 762 steps x 65536 tokens, device=cuda
+[final] {'old': 2.1927466437685745, 'new': 1.7953318640569438}
+[final pruned] {'new': 1.7951582401533395}

@@ -4,6 +4,10 @@ Code for our course project: a small-scale reproduction of
 [Dagan et al. (2024), *Getting the most out of your tokenizer for pre-training and domain adaptation*](https://arxiv.org/abs/2402.01035),
 and a **progressive tokenizer transition** for GPT-2 small (124M) on Python code and Chinese.
 
+See the [Chinese 50M final comparison](docs/chinese50m-final-results.md) for
+A/B/E-linear/E-fast/E-adaptive measurements, transition schedules, byte-exposure
+accounting and the teacher-adaptive negative result without KD.
+
 | Phase | What | Status |
 |---|---|---|
 | 1 | Tokenizer grid (data mix, pre-tokenization, vocab size) and abrupt swap A/B/C on code | code ready |
