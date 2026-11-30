@@ -1,0 +1,12 @@
+{
+  "experiment": "E-adaptive Chinese 50M, teacher-guided scheduling without KD",
+  "original_job_id": "829418",
+  "scheduler_status_reported_by_user": "COMPLETED",
+  "scheduler_exit_code_reported_by_user": "0:0",
+  "scheduler_elapsed_reported_by_user": "11:30:27",
+  "scheduler_accounting_independently_fetched": false,
+  "evidence": "Original config.json, log.jsonl and stdout downloaded by the user; local config/log/schedule/stdout checks recorded in results/chinese50m_final/verification.json.",
+  "independent_checkpoint_reevaluation": false,
+  "checkpoint_included": false,
+  "kd_weight": 0.0
+}

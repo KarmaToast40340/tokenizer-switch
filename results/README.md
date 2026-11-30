@@ -1,5 +1,12 @@
 # Verified results and their scope
 
+**Chinese 50M contribution:** [final comparison and evidence review](../docs/chinese50m-final-results.md)
+reuses the committed corrected A/B/E-linear results and adds verified E-fast
+config/log plus final-bpb and schedule charts in `chinese50m_final/`.
+Completed E-adaptive config/log/stdout verify its negative scheduling result
+(no KD); all five measured endpoints and schedules are included. Smoke scores are excluded.
+Existing Chinese/code experiment directories are preserved without duplication.
+
 **Corrected Chinese 50M complete:** job **766353 COMPLETED / 0:0** on 12 November.
 [Verified corrected results](chinese766353_corrected_dropout01/README.md) include
 all bpb/speed/logs and comparison/training PNG/PDF figures. Mode checks/restoration

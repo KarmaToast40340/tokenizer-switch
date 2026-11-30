@@ -27,3 +27,10 @@ results/cluster-readiness.json
 
 # Cluster scheduler output (including persistent release-worktree links)
 /logs
+
+# Local downloads, model weights and caches stay outside result publications.
+/nycu-results/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
