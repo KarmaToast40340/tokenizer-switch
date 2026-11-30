@@ -14,6 +14,7 @@ while remote "squeue -h -j $JOB" | grep -q .; do sleep 300; done
 remote "sacct -n -X -j $JOB -o JobID,State,ExitCode,Elapsed"
 remote "sacct -n -X -j $JOB -o State" | grep -q COMPLETED || { echo "job $JOB did not complete: stopping, nothing deleted"; exit 1; }
 
+if ! remote "test -d tokenizer-switch/runs/code200"; then echo "runs/code200 already collected and removed; nothing left to do"; exit 0; fi
 echo "== copying results"
 mkdir -p collected/c315551817
 rsync -a -e "$R" "$H:tokenizer-switch/runs/code200" collected/c315551817/
