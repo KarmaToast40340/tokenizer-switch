@@ -1,0 +1,4 @@
+2.11.0+cu128 4.49.0 NVIDIA GeForce RTX 5050
+[init:fvt] copied 17991 rows, initialized 14009 new rows
+[train] B_swap_fvt_code_200M_dropout01_200M: 3051 steps x 65536 tokens, device=cuda
+[final] {'new': 0.6265117058021901}
