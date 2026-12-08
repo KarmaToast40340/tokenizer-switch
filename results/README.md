@@ -1,5 +1,10 @@
 # Verified results and their scope
 
+**200M runs (Mathieu), 30 November:** [A and B code, A Chinese](code_zh200_mathieu_dropout01/README.md),
+jobs 849573 and 849995, all COMPLETED / 0:0. Final test bpb: A code 0.6715, B code 0.6265,
+A Chinese 1.7189. Same protocol as the corrected 50M runs; only the token budget changes.
+
+
 **Corrected Chinese 50M complete:** job **766353 COMPLETED / 0:0** on 12 November.
 [Verified corrected results](chinese766353_corrected_dropout01/README.md) include
 all bpb/speed/logs and comparison/training PNG/PDF figures. Mode checks/restoration
