@@ -1,0 +1,3 @@
+2.11.0+cu128 4.49.0 NVIDIA GeForce RTX 5050
+[train] A_keep_code_200M_dropout01_200M: 3051 steps x 65536 tokens, device=cuda
+[final] {'old': 0.6714883360720674}
