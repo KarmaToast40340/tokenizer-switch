@@ -34,7 +34,10 @@ documents, lower is better; E is scored after pruning. One seed per run.
 
 ## Code (codeparrot), 200M tokens
 
-Pending: A keep GPT-2, B FVT swap.
+| Run | Test bpb | Minus B | Minus A | Old-tokenizer share | Text read | Trainer time | GPU |
+|---|---:|---:|---:|---:|---:|---:|---|
+| B FVT swap | **0.6265** |  | -0.0450 | 0% | 816 MB | 3.78 h | RTX 5050 |
+| A keep GPT-2 | 0.6715 | +0.0450 |  | 100% | 459 MB | 4.87 h | RTX 5050 |
 
 ## Chinese (Wikipedia), 50M tokens
 
@@ -48,4 +51,8 @@ Pending: A keep GPT-2, B FVT swap.
 
 ## Chinese (Wikipedia), 200M tokens
 
-Pending: A keep GPT-2.
+| Run | Test bpb | Minus B | Minus A | Old-tokenizer share | Text read | Trainer time | GPU |
+|---|---:|---:|---:|---:|---:|---:|---|
+| B FVT swap | **1.4364** |  | -0.2825 | 0% | 853 MB | 4.38 h | RTX 5050 |
+| E rho 0.5 | 1.4962 | +0.0598 | -0.2227 | 25% | 711 MB | 6.56 h | RTX 5050 |
+| A keep GPT-2 | 1.7189 | +0.2825 |  | 100% | 288 MB | 5.14 h | RTX 5050 |

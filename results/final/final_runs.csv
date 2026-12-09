@@ -18,6 +18,8 @@ code,5,B + embedding warm-up,warmup,done,0.9480301084623503,0.018807430839711148
 code,10,A keep GPT-2,keep,done,0.7983219253243764,-0.03487123199838271,,1.0,,152,22.836239,0.35088776270548505,RTX 5050,results/code_djam_breakeven_warmup_dropout01/breakeven/A_10M
 code,10,B FVT swap,swap_fvt,done,0.8331931573227591,,0.03487123199838271,0.0,0,152,40.46429,0.23313054806656308,RTX 5050,results/code_djam_breakeven_warmup_dropout01/breakeven/B_10M
 code,10,B + embedding warm-up,warmup,done,0.8417878694165324,0.008594712093773271,0.043465944092155984,0.0,0,152,40.46429,0.22814460780885484,RTX 5050,results/code_djam_breakeven_warmup_dropout01/warmup/B_warmup1M_10M
-code,200,A keep GPT-2,keep,pending,,,,,,,,,,results/code200/A
-code,200,B FVT swap,swap_fvt,pending,,,,,,,,,,results/code200/B
-chinese,200,A keep GPT-2,keep,pending,,,,,,,,,,results/chinese200/A
+code,200,A keep GPT-2,keep,done,0.6714883360720674,0.044976630269877305,,1.0,,3051,458.766964,4.866145226756732,RTX 5050,results/code_zh200_mathieu_dropout01/A_code
+code,200,B FVT swap,swap_fvt,done,0.6265117058021901,,-0.044976630269877305,0.0,0,3051,815.5192,3.7754334408044814,RTX 5050,results/code_zh200_mathieu_dropout01/B_code
+chinese,200,A keep GPT-2,keep,done,1.7188903962318534,0.2824747342554359,,1.0,,3051,287.684806,5.14103226184845,RTX 5050,results/code_zh200_mathieu_dropout01/A_zh
+chinese,200,B FVT swap,swap_fvt,done,1.4364156619764175,,-0.2824747342554359,0.0,0,3051,852.808393,4.381399395399623,RTX 5050,results/code_zh200_mathieu_dropout01/B_zh
+chinese,200,E rho 0.5,progressive,done,1.4962093758967803,0.05979371392036281,-0.2226810203350731,0.24877450980392157,1530,3051,711.237541,6.557073499361674,RTX 5050,results/code_zh200_mathieu_dropout01/E_zh

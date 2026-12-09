@@ -3,11 +3,11 @@
     python results/final/build_final.py
 
 Nothing is copied: every number is read from the `log.jsonl` of the folder listed in RUNS.
-To add the 200M runs, add their rows to RUNS (budget 200) and rerun; rows whose folder
-does not exist yet are written as `pending`.
+To add a run, add its row to RUNS and rerun; a row whose folder does not exist yet is
+written as `pending`.
 
 Outputs, next to this file: final_runs.csv, final_tables.md, final_50m_bpb.{png,pdf},
-ramp_cost_50m.{png,pdf}.
+ramp_cost_50m.{png,pdf}, budget_scaling.{png,pdf}.
 """
 import csv
 import json
@@ -21,6 +21,7 @@ HERE = Path(__file__).resolve().parent
 RESULTS = HERE.parent
 CODE, ZH = "code50_djam_corrected_dropout01", "chinese766353_corrected_dropout01"
 RHO, BW = "code50_djam_rho_ablation_dropout01", "code_djam_breakeven_warmup_dropout01"
+M200 = "code_zh200_mathieu_dropout01"
 T1060 = "GTX 1060"
 
 # domain, budget (M tokens), run label, family, folder under results/, GPU
@@ -45,11 +46,14 @@ RUNS = [
     ("code", 10, "A keep GPT-2", "keep", f"{BW}/breakeven/A_10M", "RTX 5050"),
     ("code", 10, "B FVT swap", "swap_fvt", f"{BW}/breakeven/B_10M", "RTX 5050"),
     ("code", 10, "B + embedding warm-up", "warmup", f"{BW}/warmup/B_warmup1M_10M", "RTX 5050"),
-    # 200M: not on main yet. Fill in the folders when the runs are merged.
-    ("code", 200, "A keep GPT-2", "keep", "code200/A", ""),
-    ("code", 200, "B FVT swap", "swap_fvt", "code200/B", ""),
-    ("chinese", 200, "A keep GPT-2", "keep", "chinese200/A", ""),
+    # 200M (Mathieu's account). Code has no E at this budget.
+    ("code", 200, "A keep GPT-2", "keep", f"{M200}/A_code", "RTX 5050"),
+    ("code", 200, "B FVT swap", "swap_fvt", f"{M200}/B_code", "RTX 5050"),
+    ("chinese", 200, "A keep GPT-2", "keep", f"{M200}/A_zh", "RTX 5050"),
+    ("chinese", 200, "B FVT swap", "swap_fvt", f"{M200}/B_zh", "RTX 5050"),
+    ("chinese", 200, "E rho 0.5", "progressive", f"{M200}/E_zh", "RTX 5050"),
 ]
+SCALING = ("A keep GPT-2", "B FVT swap", "E rho 0.5")  # runs drawn against the budget
 FAMILY = {  # label, colour (fixed order of the palette; A is the neutral reference)
     "keep": ("A: keep GPT-2", "#52514e"),
     "swap_fvt": ("B: FVT swap", "#2a78d6"),
@@ -203,11 +207,49 @@ def plot_ramp(rows):
     save(fig, "ramp_cost_50m")
 
 
+def plot_budget(rows):
+    """Test bpb against the token budget, for the runs that exist at two budgets or more."""
+    fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.6), dpi=150)
+    used = []
+    for ax, domain in zip(axes, DOMAIN):
+        budgets = set()
+        for run in SCALING:
+            block = sorted((r for r in rows if (r["domain"], r["run"], r["status"]) == (domain, run, "done")),
+                           key=lambda r: r["budget_M"])
+            if len(block) < 2:
+                continue
+            family = block[0]["family"]
+            used += [family] if family not in used else []
+            xs, ys = [r["budget_M"] for r in block], [r["test_bpb"] for r in block]
+            ax.plot(xs, ys, color=FAMILY[family][1], lw=2, marker="o", ms=7,
+                    markeredgecolor="#fcfcfb", markeredgewidth=1.5)
+            ax.annotate(f"{ys[-1]:.4f}", (xs[-1], ys[-1]), textcoords="offset points", xytext=(9, 0),
+                        va="center", fontsize=9, color="#0b0b0b")
+            budgets |= set(xs)
+        ax.set_xscale("log")
+        ax.set_xticks(sorted(budgets), [f"{b}M" for b in sorted(budgets)])
+        ax.minorticks_off()
+        ax.set_xlim(min(budgets) / 1.25, max(budgets) * 1.9)
+        ax.set_xlabel("Token budget (log scale)")
+        ax.set_ylabel("Test bpb (lower is better)")
+        ax.set_title(DOMAIN[domain][0], fontsize=10)
+        ax.grid(axis="y", color="#e6e5e0", lw=0.8)
+        style(ax)
+    names = {f: FAMILY[f][0] for f in used} | {"progressive": "E: progressive, rho 0.5"}
+    handles = [plt.Line2D([], [], marker="o", lw=2, ms=7, color=FAMILY[f][1], label=names[f]) for f in used]
+    fig.legend(handles=handles, loc="lower center", ncol=len(used), frameon=False, fontsize=8.5)
+    fig.suptitle("From 50M to 200M tokens the FVT swap (B) keeps its lead over GPT-2's tokenizer (A), "
+                 "and the gap widens", fontsize=11)
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
+    save(fig, "budget_scaling")
+
+
 def main():
     rows = collect()
     write_tables(rows)
     plot_bpb(rows)
     plot_ramp(rows)
+    plot_budget(rows)
     done = sum(r["status"] == "done" for r in rows)
     print(f"{done} runs read, {len(rows) - done} pending")
 
