@@ -1,8 +1,9 @@
 # Verified results and their scope
 
-**200M runs (Mathieu), 30 November:** [A and B code, A Chinese](code_zh200_mathieu_dropout01/README.md),
-jobs 849573 and 849995, all COMPLETED / 0:0. Final test bpb: A code 0.6715, B code 0.6265,
-A Chinese 1.7189. Same protocol as the corrected 50M runs; only the token budget changes.
+**200M runs (Mathieu), 30 November and 8 December:** [A and B code, A, B and E Chinese](code_zh200_mathieu_dropout01/README.md),
+jobs 849573, 849995 and 864891. Final test bpb: A code 0.6715, B code 0.6265,
+A Chinese 1.7189, B Chinese 1.4364, E-linear Chinese (rho 0.5, pruned) 1.4962.
+Same protocol as the corrected 50M runs; only the token budget changes.
 
 **Chinese 50M contribution:** [final comparison and evidence review](../docs/chinese50m-final-results.md)
 reuses the committed corrected A/B/E-linear results and adds verified E-fast

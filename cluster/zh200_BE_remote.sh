@@ -3,7 +3,7 @@
 # encodes it with wiki_zh70_gpt4_50k, checks the result against the laptop's sha256, moves it
 # into data/tokens/wiki_zh and submits B and E-linear (rho 0.5) zh 200M as one 2-GPU job.
 set -euo pipefail
-W=/tmp/c315551817_zh
+W=/tmp/${USER}_zh
 EXPECT=${1:?expected sha256 of wiki_zh70_gpt4_50k.bin}
 cd ~/tokenizer-switch
 until [ -f $W/raw/wiki_zh/stats.json ]; do sleep 60; done

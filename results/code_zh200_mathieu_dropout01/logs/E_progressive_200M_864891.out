@@ -1,0 +1,21 @@
+2.11.0+cu128 4.49.0 NVIDIA GeForce RTX 5050
+[union] 50257 old + 34460 new-only = 84717 rows
+[init:fvt] copied 50257 rows, initialized 34460 new rows
+[train] E_progressive_zh_200M_dropout01_200M: 3051 steps x 65536 tokens, device=cuda
+[final] {'old': 2.323202267307467, 'new': 1.4962423328494963}
+[final pruned] {'new': 1.4962093758967803}
+Traceback (most recent call last):
+  File "~/tokenizer-switch/cluster/text_only.py", line 16, in <module>
+    runpy.run_path(sys.argv[0], run_name='__main__')
+  File "<frozen runpy>", line 291, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "scripts/train.py", line 157, in <module>
+    main()
+  File "scripts/train.py", line 151, in main
+    shutil.copy(src / "tokenizer.json" if src.is_dir() else src, ckpt / "tokenizer.json")
+  File "/usr/lib/python3.11/shutil.py", line 419, in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+  File "/usr/lib/python3.11/shutil.py", line 258, in copyfile
+    with open(dst, 'wb') as fdst:
+OSError: [Errno 122] Disk quota exceeded
